@@ -1,0 +1,12 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+.env
+.env.*
+*.log
+out/
+fork.json
+fork-deploy/out/
+workbench/data/*.json
+CODEX-OUT.md

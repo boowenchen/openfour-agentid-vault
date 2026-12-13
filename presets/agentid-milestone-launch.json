@@ -1,0 +1,57 @@
+{
+  "id": "agentid-milestone-launch",
+  "name": "AgentID Milestone & Royalty",
+  "description": "Agent ID opening window, per-wallet trade limits and a time-vested founder royalty on Bonding Tax V1.",
+  "version": "1.0.0",
+  "author": "0xB8d14e443d805465D5AB5043BD17796b47560914",
+  "basePreset": "bondingTaxV1",
+  "validator": {
+    "contract": "AgentGatePresetValidator",
+    "args": ["$vaultTemplate", "$agentIdRegistry", "$base.validator", "$base.id"]
+  },
+  "tokenImpl": { "reuse": true, "baseField": "tokenImplId" },
+  "modules": {
+    "token": { "reuse": true, "keySource": "TOKEN_TAX", "baseField": "tokenModuleId" },
+    "vault": { "reuse": true, "keySource": "VAULT_TAX_BONDING", "baseField": "vaultModuleId" },
+    "curve": { "reuse": true, "keySource": "CURVE_BONDING", "baseField": "curveModuleId" },
+    "trade": { "contract": "AgentGateCooldownTradeModule", "keySource": "module.trade.agent_gate_cooldown" },
+    "migrate": { "reuse": true, "keySource": "MIGRATE_BONDING_TAX", "baseField": "migrateModuleId" },
+    "customData": { "contract": "AgentGateCustomDataModule", "keySource": "module.data.agent_gate" }
+  },
+  "taxVault": {
+    "typeSource": "SafuSkill.ForwardVault.v1",
+    "template": "AgentMilestoneRoyaltyVault"
+  },
+  "exampleQuoteDecimals": 18,
+  "create": {
+    "name": "Agent Milestone",
+    "symbol": "AMILE",
+    "tokenUri": "",
+    "maxSupply": "10000000000",
+    "saleAmount": "8000000000",
+    "raiseAmount": "18",
+    "token": {
+      "buyFeeRate": 100,
+      "sellFeeRate": 100,
+      "rateFounder": 100,
+      "rateHolder": 0,
+      "rateBurn": 0,
+      "rateLiquidity": 0,
+      "minShare": "10000000000000000000000"
+    },
+    "trade": {
+      "agentOnlyDuration": 3600,
+      "cooldownSeconds": 30,
+      "maxWalletQuote": "1000000000000000000",
+      "sellEnabled": true
+    },
+    "royalty": {
+      "referrerBps": 2000,
+      "creatorBps": 5000,
+      "trancheCount": 4,
+      "trancheInterval": 604800,
+      "gracePeriod": 604800
+    }
+  },
+  "loop": { "buyAmount": "1", "sellAmount": "0.5", "sell": true }
+}
